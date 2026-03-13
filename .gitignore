@@ -1,0 +1,4 @@
+data/
+third_party/agency-agents/
+.codex-server*.log
+.run-web*.log

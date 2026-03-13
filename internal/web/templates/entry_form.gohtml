@@ -1,0 +1,55 @@
+{{define "entry_form_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Entries</p>
+    <h2>{{.Title}}</h2>
+  </div>
+  <a class="button button-secondary" href="/entries">Back</a>
+</section>
+
+<section class="panel">
+  <form method="post" action="{{if .EntryForm.ID}}/entries/{{.EntryForm.ID}}/update{{else}}/entries{{end}}" class="form-grid">
+    <label>
+      <span>Kind</span>
+      <select name="kind">
+        <option value="expense" {{if eq .EntryForm.Kind "expense"}}selected{{end}}>Expense</option>
+        <option value="income" {{if eq .EntryForm.Kind "income"}}selected{{end}}>Income</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Title</span>
+      <input type="text" name="title" value="{{.EntryForm.Title}}" placeholder="Lunch">
+    </label>
+
+    <label>
+      <span>Amount</span>
+      <input type="text" name="amount" value="{{.EntryForm.Amount}}" placeholder="12.50">
+    </label>
+
+    <label>
+      <span>Category</span>
+      <select name="category_id">
+        <option value="">Select category</option>
+        {{range .Categories}}
+        <option value="{{.ID}}" {{if eq $.EntryForm.CategoryID (printf "%d" .ID)}}selected{{end}}>{{.Name}}</option>
+        {{end}}
+      </select>
+    </label>
+
+    <label>
+      <span>Date</span>
+      <input type="date" name="entry_date" value="{{.EntryForm.EntryDate}}">
+    </label>
+
+    <label class="full-span">
+      <span>Notes</span>
+      <textarea name="notes" rows="4" placeholder="Optional">{{.EntryForm.Notes}}</textarea>
+    </label>
+
+    <div>
+      <button type="submit" class="button">Save entry</button>
+    </div>
+  </form>
+</section>
+{{end}}

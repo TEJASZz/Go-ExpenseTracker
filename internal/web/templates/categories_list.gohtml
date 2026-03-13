@@ -1,0 +1,35 @@
+{{define "categories_list_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Setup</p>
+    <h2>Categories</h2>
+  </div>
+  <a class="button" href="/categories/new">New category</a>
+</section>
+
+<section class="panel">
+  {{if .Categories}}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Kind</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {{range .Categories}}
+      <tr>
+        <td>{{.Name}}</td>
+        <td>{{.Kind}}</td>
+        <td class="actions">
+          <a class="link-button" href="/categories/{{.ID}}/edit">Edit</a>
+          <form method="post" action="/categories/{{.ID}}/delete">
+            <button type="submit" class="link-button danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No categories yet.</p>
+  {{end}}
+</section>
+{{end}}

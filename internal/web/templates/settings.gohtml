@@ -1,0 +1,39 @@
+{{define "settings_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Coach preferences</p>
+    <h2>Settings</h2>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="post" action="/settings" class="form-grid">
+    <label>
+      <span>Review day</span>
+      <select name="review_day">
+        <option value="Monday" {{if eq .PreferencesForm.ReviewDay "Monday"}}selected{{end}}>Monday</option>
+        <option value="Friday" {{if eq .PreferencesForm.ReviewDay "Friday"}}selected{{end}}>Friday</option>
+        <option value="Sunday" {{if eq .PreferencesForm.ReviewDay "Sunday"}}selected{{end}}>Sunday</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Tone</span>
+      <select name="tone">
+        <option value="calm" {{if eq .PreferencesForm.Tone "calm"}}selected{{end}}>Calm</option>
+        <option value="direct" {{if eq .PreferencesForm.Tone "direct"}}selected{{end}}>Direct</option>
+      </select>
+    </label>
+
+    <label class="checkbox-row full-span">
+      <input type="hidden" name="celebrations_enabled" value="0">
+      <input type="checkbox" name="celebrations_enabled" value="1" {{if .PreferencesForm.CelebrationsEnabled}}checked{{end}}>
+      <span>Show celebration states when the review queue is clear</span>
+    </label>
+
+    <div>
+      <button type="submit" class="button">Save settings</button>
+    </div>
+  </form>
+</section>
+{{end}}

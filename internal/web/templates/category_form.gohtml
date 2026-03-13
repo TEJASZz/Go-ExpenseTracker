@@ -1,0 +1,30 @@
+{{define "category_form_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Categories</p>
+    <h2>{{.Title}}</h2>
+  </div>
+  <a class="button button-secondary" href="/categories">Back</a>
+</section>
+
+<section class="panel">
+  <form method="post" action="{{if .CategoryForm.ID}}/categories/{{.CategoryForm.ID}}/update{{else}}/categories{{end}}" class="form-grid">
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" value="{{.CategoryForm.Name}}" placeholder="Food">
+    </label>
+
+    <label>
+      <span>Kind</span>
+      <select name="kind">
+        <option value="expense" {{if eq .CategoryForm.Kind "expense"}}selected{{end}}>Expense</option>
+        <option value="income" {{if eq .CategoryForm.Kind "income"}}selected{{end}}>Income</option>
+      </select>
+    </label>
+
+    <div>
+      <button type="submit" class="button">Save category</button>
+    </div>
+  </form>
+</section>
+{{end}}

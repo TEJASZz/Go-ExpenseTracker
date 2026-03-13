@@ -1,0 +1,67 @@
+{{define "layout"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} | Expense Tracker</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Expense Tracker home">
+        <img class="brand-mark" src="/static/logo.svg" alt="">
+        <span class="brand-copy">
+          <span class="eyebrow">Go Learning Project</span>
+          <span class="brand-title">Expense Tracker</span>
+        </span>
+      </a>
+      <div class="sidebar-intro">
+        <p class="eyebrow">Local-first money coach</p>
+        <p class="muted">A calm review ritual for tracking what came in, what went out, and what deserves attention next.</p>
+      </div>
+      <nav class="nav">
+        <a href="/">Dashboard</a>
+        <a href="/review">Review</a>
+        <a href="/insights">Insights</a>
+        <a href="/entries">Entries</a>
+        <a href="/budgets">Budgets</a>
+        <a href="/categories">Categories</a>
+        <a href="/settings">Settings</a>
+        <a href="/feedback">Feedback</a>
+      </nav>
+    </aside>
+    <main class="main">
+      {{if .ErrorMessage}}
+      <div class="alert alert-error">{{.ErrorMessage}}</div>
+      {{end}}
+      {{if eq .ContentTemplate "dashboard_content"}}
+      {{template "dashboard_content" .}}
+      {{else if eq .ContentTemplate "categories_list_content"}}
+      {{template "categories_list_content" .}}
+      {{else if eq .ContentTemplate "category_form_content"}}
+      {{template "category_form_content" .}}
+      {{else if eq .ContentTemplate "entries_list_content"}}
+      {{template "entries_list_content" .}}
+      {{else if eq .ContentTemplate "entry_form_content"}}
+      {{template "entry_form_content" .}}
+      {{else if eq .ContentTemplate "reports_monthly_content"}}
+      {{template "reports_monthly_content" .}}
+      {{else if eq .ContentTemplate "budgets_content"}}
+      {{template "budgets_content" .}}
+      {{else if eq .ContentTemplate "review_content"}}
+      {{template "review_content" .}}
+      {{else if eq .ContentTemplate "insights_content"}}
+      {{template "insights_content" .}}
+      {{else if eq .ContentTemplate "settings_content"}}
+      {{template "settings_content" .}}
+      {{else if eq .ContentTemplate "feedback_content"}}
+      {{template "feedback_content" .}}
+      {{end}}
+    </main>
+  </div>
+</body>
+</html>
+{{end}}

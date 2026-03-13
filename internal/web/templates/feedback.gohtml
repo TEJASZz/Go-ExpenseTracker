@@ -1,0 +1,46 @@
+{{define "feedback_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Dogfooding</p>
+    <h2>Feedback log</h2>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="post" action="/feedback" class="form-grid">
+    <label>
+      <span>Type</span>
+      <select name="kind">
+        <option value="idea" {{if eq .FeedbackForm.Kind "idea"}}selected{{end}}>Idea</option>
+        <option value="issue" {{if eq .FeedbackForm.Kind "issue"}}selected{{end}}>Issue</option>
+        <option value="note" {{if eq .FeedbackForm.Kind "note"}}selected{{end}}>Note</option>
+      </select>
+    </label>
+
+    <label class="full-span">
+      <span>Content</span>
+      <textarea name="content" rows="4" placeholder="What feels confusing, slow, or promising?">{{.FeedbackForm.Content}}</textarea>
+    </label>
+
+    <div>
+      <button type="submit" class="button">Save feedback</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h3>Recent notes</h3>
+  {{if .FeedbackItems}}
+  <ul class="feedback-list">
+    {{range .FeedbackItems}}
+    <li>
+      <strong>{{.Kind}}</strong>
+      <span>{{.Content}}</span>
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="muted">No notes yet.</p>
+  {{end}}
+</section>
+{{end}}

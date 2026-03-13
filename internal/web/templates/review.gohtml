@@ -1,0 +1,60 @@
+{{define "review_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Money coach</p>
+    <h2>Review</h2>
+    <p class="muted">Month: {{.CurrentMonth}}</p>
+  </div>
+  <a class="button button-secondary" href="/budgets?month={{.CurrentMonth}}">Open budgets</a>
+</section>
+
+<section class="panel coach-panel {{if .CoachSnapshot.Task.Completed}}coach-panel-complete{{end}}">
+  <div class="coach-copy">
+    <p class="eyebrow">Queue status</p>
+    <h3>{{.CoachSnapshot.Task.Title}}</h3>
+    <p class="muted">{{.CoachSnapshot.Task.Description}}</p>
+  </div>
+  <div class="coach-actions">
+    <a class="button" href="{{.CoachSnapshot.Task.ActionURL}}">{{.CoachSnapshot.Task.ActionLabel}}</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Unreviewed entries</h3>
+  {{if .ReviewEntries}}
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {{range .ReviewEntries}}
+      <tr>
+        <td>{{.EntryDate}}</td>
+        <td>{{.Title}}</td>
+        <td>{{.CategoryName}}</td>
+        <td>{{$.Currency}} {{formatMoney .AmountMinor}}</td>
+        <td>
+          <form method="post" action="/entries/{{.ID}}/review?month={{$.CurrentMonth}}">
+            <button type="submit" class="button button-small">Mark reviewed</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">Your review queue is clear for this month.</p>
+  {{end}}
+</section>
+
+<section class="cards review-cards">
+  <article class="card">
+    <h3>Missing budgets</h3>
+    <p>{{.MissingBudgets}}</p>
+  </article>
+  <article class="card">
+    <h3>Over-budget categories</h3>
+    <p>{{len .BudgetRisks}}</p>
+  </article>
+</section>
+{{end}}

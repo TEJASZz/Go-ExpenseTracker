@@ -1,0 +1,67 @@
+{{define "entries_list_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Ledger</p>
+    <h2>Entries</h2>
+  </div>
+  <a class="button" href="/entries/new">New entry</a>
+</section>
+
+<section class="panel">
+  <form method="get" action="/entries" class="filter-grid">
+    <label>
+      <span>Month</span>
+      <input type="month" name="month" value="{{.Filters.Month}}">
+    </label>
+    <label>
+      <span>Kind</span>
+      <select name="kind">
+        <option value="">All</option>
+        <option value="expense" {{if eq .Filters.Kind "expense"}}selected{{end}}>Expense</option>
+        <option value="income" {{if eq .Filters.Kind "income"}}selected{{end}}>Income</option>
+      </select>
+    </label>
+    <label>
+      <span>Category</span>
+      <select name="category_id">
+        <option value="">All</option>
+        {{range .Categories}}
+        <option value="{{.ID}}" {{if eq $.Filters.CategoryID (printf "%d" .ID)}}selected{{end}}>{{.Name}}</option>
+        {{end}}
+      </select>
+    </label>
+    <div>
+      <button type="submit" class="button">Apply filters</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  {{if .Entries}}
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Title</th><th>Category</th><th>Kind</th><th>Amount</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {{range .Entries}}
+      <tr>
+        <td>{{.EntryDate}}</td>
+        <td>{{.Title}}</td>
+        <td>{{.CategoryName}}</td>
+        <td>{{.Kind}}</td>
+        <td>{{$.Currency}} {{formatMoney .AmountMinor}}</td>
+        <td class="actions">
+          <a class="link-button" href="/entries/{{.ID}}/edit">Edit</a>
+          <form method="post" action="/entries/{{.ID}}/delete">
+            <button type="submit" class="link-button danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No entries match your filters.</p>
+  {{end}}
+</section>
+{{end}}

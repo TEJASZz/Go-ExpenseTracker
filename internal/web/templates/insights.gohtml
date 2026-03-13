@@ -1,0 +1,54 @@
+{{define "insights_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Monthly story</p>
+    <h2>Insights</h2>
+    <p class="muted">Month: {{.Insight.Month}}</p>
+  </div>
+</section>
+
+<section class="panel insight-hero">
+  <h3>This month in money</h3>
+  <p class="insight-narrative">{{.Insight.Narrative}}</p>
+  {{if .Insight.Comparison}}
+  <p class="muted">{{.Insight.Comparison}}</p>
+  {{end}}
+  <p class="muted">Strongest spending week: {{.Insight.StrongestWeekLabel}}</p>
+</section>
+
+<section class="panel">
+  <h3>Highlights</h3>
+  {{if .Insight.Highlights}}
+  <ul class="stack">
+    {{range .Insight.Highlights}}
+    <li>{{.}}</li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="muted">No highlights yet.</p>
+  {{end}}
+</section>
+
+<section class="panel">
+  <h3>Monthly reports</h3>
+  {{if .Summaries}}
+  <table>
+    <thead>
+      <tr><th>Month</th><th>Income</th><th>Expense</th><th>Net</th></tr>
+    </thead>
+    <tbody>
+      {{range .Summaries}}
+      <tr>
+        <td>{{.Month}}</td>
+        <td>{{$.Currency}} {{formatMoney .TotalIncomeMinor}}</td>
+        <td>{{$.Currency}} {{formatMoney .TotalExpenseMinor}}</td>
+        <td>{{$.Currency}} {{formatSignedMoney .NetMinor}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No monthly summaries yet.</p>
+  {{end}}
+</section>
+{{end}}

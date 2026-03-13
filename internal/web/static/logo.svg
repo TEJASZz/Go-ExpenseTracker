@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Expense Tracker logo</title>
+  <desc id="logoDesc">A rounded ledger tile with a rupee-inspired stroke and growth bars.</desc>
+  <defs>
+    <linearGradient id="tile" x1="18" y1="14" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8ea"/>
+      <stop offset="1" stop-color="#efe2c2"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="32" y1="24" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b6e4f"/>
+      <stop offset="1" stop-color="#164b3e"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="28" fill="url(#tile)"/>
+  <rect x="10" y="10" width="108" height="108" rx="28" fill="none" stroke="#d9ceb8" stroke-width="4"/>
+  <path d="M34 41h60" fill="none" stroke="#d9ceb8" stroke-linecap="round" stroke-width="4"/>
+  <path d="M34 55h60" fill="none" stroke="#d9ceb8" stroke-linecap="round" stroke-width="4"/>
+  <path d="M41 84V63" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-width="10"/>
+  <path d="M61 84V49" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-width="10"/>
+  <path d="M81 84V69" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-width="10"/>
+  <path d="M38 37h18c8 0 14 6 14 14 0 8-6 14-14 14H42m0-28v46h28" fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+</svg>

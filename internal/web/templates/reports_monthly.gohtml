@@ -1,0 +1,30 @@
+{{define "reports_monthly_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Reporting</p>
+    <h2>Monthly Reports</h2>
+  </div>
+</section>
+
+<section class="panel">
+  {{if .Summaries}}
+  <table>
+    <thead>
+      <tr><th>Month</th><th>Income</th><th>Expense</th><th>Net</th></tr>
+    </thead>
+    <tbody>
+      {{range .Summaries}}
+      <tr>
+        <td>{{.Month}}</td>
+        <td>{{$.Currency}} {{formatMoney .TotalIncomeMinor}}</td>
+        <td>{{$.Currency}} {{formatMoney .TotalExpenseMinor}}</td>
+        <td>{{$.Currency}} {{formatMoney .NetMinor}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No monthly summaries yet.</p>
+  {{end}}
+</section>
+{{end}}

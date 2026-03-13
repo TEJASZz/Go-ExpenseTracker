@@ -1,0 +1,56 @@
+{{define "budgets_content"}}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Planning</p>
+    <h2>Budgets</h2>
+    <p class="muted">Month: {{.BudgetForm.Month}}</p>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="post" action="/budgets" class="filter-grid">
+    <label>
+      <span>Month</span>
+      <input type="month" name="month" value="{{.BudgetForm.Month}}">
+    </label>
+    <label>
+      <span>Expense category</span>
+      <select name="category_id">
+        <option value="">Select category</option>
+        {{range .Categories}}
+        <option value="{{.ID}}" {{if eq $.BudgetForm.CategoryID (printf "%d" .ID)}}selected{{end}}>{{.Name}}</option>
+        {{end}}
+      </select>
+    </label>
+    <label>
+      <span>Budget amount</span>
+      <input type="text" name="amount" value="{{.BudgetForm.Amount}}" placeholder="200.00">
+    </label>
+    <div>
+      <button type="submit" class="button">Save budget</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  {{if .BudgetStatuses}}
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Budget</th><th>Spent</th><th>Remaining</th></tr>
+    </thead>
+    <tbody>
+      {{range .BudgetStatuses}}
+      <tr>
+        <td>{{.CategoryName}}</td>
+        <td>{{$.Currency}} {{formatMoney .BudgetMinor}}</td>
+        <td>{{$.Currency}} {{formatMoney .SpentMinor}}</td>
+        <td>{{$.Currency}} {{formatMoney .RemainingMinor}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No budgets set for this month yet.</p>
+  {{end}}
+</section>
+{{end}}
